@@ -954,26 +954,9 @@ st.markdown('<div id="avaliar-servico"></div>', unsafe_allow_html=True)
 st.header("📝 Avalie um serviço")
 
 
-# Galeria de avatares clicáveis
-st.markdown("### Escolha seu avatar")
-st.caption("Clique diretamente no personagem desejado.")
-
+# Avatar padrão automático para novas avaliações
 if "avatar_selecionado" not in st.session_state:
     st.session_state.avatar_selecionado = "avatar_01"
-
-colunas_avatares = st.columns(5)
-
-for i in range(1, 11):
-    avatar = f"avatar_{i:02d}"
-    with colunas_avatares[(i - 1) % 5]:
-        st.image(f"assets/avatares/{avatar}.png", width=90)
-        if st.button(
-            "✓ Selecionado" if st.session_state.avatar_selecionado == avatar else f"Avatar {i:02d}",
-            key=f"botao_{avatar}",
-            use_container_width=True
-        ):
-            st.session_state.avatar_selecionado = avatar
-            st.rerun()
 
 with st.form("formulario_avaliacao"):
     tipo_servico = st.selectbox(
